@@ -1,0 +1,22 @@
+name: workflow
+on: [push,pull_request]
+
+jobs: 
+  test-env:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check code
+        uses: actions/checkout@v4
+      
+      - name: setup env for js
+        uses: actions/setup-node@v4
+
+      - name: install depends
+        run: npm ci
+
+      - name: check syntax and friends
+        run: npm run lint
+
+      - name: run testing env
+        run: npm test
+      
